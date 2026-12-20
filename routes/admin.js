@@ -93,6 +93,19 @@ router.get("/stats", async (req, res) => {
                  WHERE is_deleted = false)::int
                     AS active_reports,
 
+                (SELECT COUNT(*) FROM (
+                    SELECT DISTINCT ON (LOWER(BTRIM(area)))
+                        status
+                    FROM outage_reports
+                    WHERE is_deleted = false
+                      AND BTRIM(area) <> ''
+                    ORDER BY LOWER(BTRIM(area)),
+                             created_at DESC NULLS LAST,
+                             id DESC
+                 ) latest
+                 WHERE latest.status = 'Outage')::int
+                    AS active_outage_areas,
+
                 (SELECT COUNT(*) FROM outage_reports
                  WHERE is_deleted = true)::int
                     AS removed_reports,
