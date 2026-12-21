@@ -33,8 +33,8 @@ The backend and PostgreSQL database are hosted on Render. The frontend is hosted
 
 | Account Type | Email | Password |
 
-| Standard User | demo@gridwatch.example | Provided privately with the submission |
-| Administrator | demo.admin@gridwatch.example | Provided privately with the submission |
+| Standard User | demo@gridwatch.example | Provided privately with the submission on Kosi|
+| Administrator | demo.admin@gridwatch.example | Provided privately with the submission on Kosi |
 
 These accounts were created specifically for testing and examination purposes.
 
