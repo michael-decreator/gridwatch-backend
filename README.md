@@ -32,7 +32,7 @@ The backend and PostgreSQL database are hosted on Render. The frontend is hosted
 ## Demonstration Login Details
 
 | Account Type | Email | Password |
-|---|---|---|
+
 | Standard User | demo@gridwatch.example | Provided privately with the submission |
 | Administrator | demo.admin@gridwatch.example | Provided privately with the submission |
 
@@ -45,7 +45,7 @@ Database credentials and JWT secrets must also be kept private.
 ## Technologies Used
 
 | Technology | Purpose |
-|---|---|
+
 | Node.js | Runs the backend JavaScript code |
 | Express.js | Handles API routes and HTTP requests |
 | PostgreSQL | Stores application data |
@@ -181,7 +181,7 @@ For example, every outage report belongs to a user, and every confirmation is li
 ### Database Tables
 
 | Table | Description |
-|---|---|
+
 | users | Stores user accounts, profile information, roles and account status |
 | outage_reports | Stores community electricity status reports |
 | confirmations | Records user confirmations of outage reports |
@@ -208,21 +208,21 @@ The database setup file contains the structure of all eight tables without exist
 
 The deployed backend API is available at:
 
-```
+
 https://gridwatch-backend-kqgu.onrender.com/api
-```
+
 
 ### General Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
+
 | GET | / | Checks whether the server is running |
 | GET | /test-db | Checks the database connection |
 
 ### Authentication Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
+
 | POST | /api/auth/register | Creates a new user account |
 | POST | /api/auth/login | Authenticates a user |
 | GET | /api/protected | Tests authenticated access |
@@ -230,7 +230,7 @@ https://gridwatch-backend-kqgu.onrender.com/api
 ### Profile Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
+
 | GET | /api/profile | Retrieves the authenticated user's profile |
 | PUT | /api/profile | Updates the authenticated user's profile |
 | GET | /api/profile/stats | Retrieves personal activity statistics |
@@ -238,7 +238,7 @@ https://gridwatch-backend-kqgu.onrender.com/api
 ### Outage Report Endpoints
 
 | Method | Endpoint | Description |
-|---|---|---|
+
 | GET | /api/outages | Retrieves community outage reports |
 | GET | /api/outages/:id | Retrieves an individual report |
 | POST | /api/outages | Creates a new report |
@@ -252,17 +252,17 @@ https://gridwatch-backend-kqgu.onrender.com/api
 
 The safety routes are available under:
 
-```
+
 /api/safety-tips
-```
+
 
 These routes handle safety guide retrieval, filtering and bookmarks.
 
 Administrator routes are available under:
 
-```
+
 /api/admin
-```
+
 
 They handle platform statistics, report verification, report removal and restoration, user management, safety advisory management and activity logs.
 
@@ -272,29 +272,29 @@ Administrator operations require authentication and the appropriate user role.
 
 Retrieve community outage reports:
 
-```http
+   http
 GET /api/outages
-```
+
 
 Retrieve reports for a particular area:
 
-```http
+   http
 GET /api/outages?area=Weija
-```
+
 
 Retrieve reports with an outage status:
 
-```http
+  http
 GET /api/outages?status=Outage
-```
+
 
 ### Authenticated Requests
 
 Protected endpoints require a valid authentication token in the request header.
 
-```http
+   http
 Authorization: Bearer YOUR_TOKEN
-```
+
 
 The token is returned after a successful login.
 
@@ -313,29 +313,29 @@ Before running the backend locally, install the following:
 
 ### Step 1: Clone the Repository
 
-```bash
+   bash
 git clone https://github.com/michael-decreator/gridwatch-backend.git
-```
+
 
 ### Step 2: Open the Project Folder
 
-```bash
+   bash
 cd gridwatch-backend
-```
+
 
 ### Step 3: Install Dependencies
 
-```bash
+   bash
 npm ci
-```
+
 
 ### Step 4: Create the Database
 
 Open pgAdmin and create a new PostgreSQL database named:
 
-```
+
 gridwatch_db
-```
+
 
 Open the Query Tool for the new database and execute the SQL statements provided in `database.sql`.
 
@@ -349,7 +349,7 @@ Create a `.env` file in the backend project folder.
 
 Add the following configuration:
 
-```env
+   env
 PORT=5000
 
 DB_HOST=localhost
@@ -361,7 +361,7 @@ DB_PASSWORD=your_local_database_password
 JWT_SECRET=your_own_long_random_secret
 
 FRONTEND_URL=http://localhost:5173
-```
+
 
 Replace the example values with your own local configuration.
 
@@ -371,35 +371,35 @@ Do not upload the `.env` file to GitHub or share real database passwords and JWT
 
 ### Step 6: Start the Backend
 
-```bash
+bash
 npm run dev
-```
+
 
 The backend should be available at:
 
-```
+
 http://localhost:5000
-```
+
 
 ### Step 7: Test the Server
 
 Open the following address in a browser:
 
-```
+
 http://localhost:5000
-```
+
 
 The expected response is:
 
-```
+
 GridWatch GH API is running
-```
+
 
 To check the database connection, open:
 
-```
+
 http://localhost:5000/test-db
-```
+
 
 A successful connection returns a message confirming that the database is connected.
 
@@ -411,9 +411,9 @@ https://github.com/michael-decreator/gridwatch-frontend
 
 Configure the frontend to communicate with the local backend using:
 
-```env
+   env
 VITE_API_URL=http://localhost:5000/api
-```
+
 
 ### Step 9: Create Local Test Accounts
 
@@ -421,11 +421,11 @@ Register accounts through the application.
 
 To create a local administrator, register a separate account and update its role using the pgAdmin Query Tool connected to the local database.
 
-```sql
+   sql
 UPDATE users
 SET role = 'admin'
 WHERE email = 'your_local_admin_email';
-```
+
 
 Replace the example email with the email used during registration.
 
