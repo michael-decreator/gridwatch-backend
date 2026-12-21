@@ -1,8 +1,8 @@
-# GridWatch-GH — Backend
+# GridWatch GH — Backend
 
 ## Project Overview
 
-GridWatch-GH is a community-based platform that helps people in Ghana report power outages, check electricity conditions in different areas and share useful information about electricity safety and backup power.
+GridWatch GH is a community-based platform that helps people in Ghana report power outages, check electricity conditions in different areas and share useful information about electricity safety and backup power.
 
 The backend is responsible for managing the information used by the application. It handles user accounts, authentication, outage reports, community confirmations, safety tips and administrator activities.
 
@@ -552,7 +552,7 @@ functionality and configuring its deployment.
 ### Personal Reflection
 
 One design decision I made was to change the original green colour
-scheme to a blue-grey palette to give GridWatch-GH a more distinct
+scheme to a blue-grey palette to give GridWatch GH a more distinct
 identity. I also encountered difficulties connecting the deployed
 frontend to the backend, but through testing and troubleshooting,
 I gained a better understanding of how the different parts of a
@@ -583,7 +583,7 @@ The backend could be improved by introducing:
 
 ## Conclusion
 
-The GridWatch-GH backend provides the main services needed to operate the community power outage reporting platform.
+The GridWatch GH backend provides the main services needed to operate the community power outage reporting platform.
 
 It manages user accounts, outage reports, community confirmations, safety information and administrator activities while maintaining a connection to the PostgreSQL database.
 
