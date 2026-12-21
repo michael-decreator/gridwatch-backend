@@ -530,21 +530,35 @@ ChatGPT was used throughout the development process to assist with planning, cod
 
 The generated code was implemented locally and tested during the different development stages.
 
-| AI Tool | Task | Student Contribution and Verification |
+## AI Accountability and Attribution Log
+
+AI was used as a development assistant throughout this project,
+mainly for code guidance, troubleshooting, debugging and technical
+explanations. I was responsible for implementing the application,
+making design decisions, integrating its components, testing its
+functionality and configuring its deployment.
+
+| Area | AI Assistance | My Contribution |
 |---|---|---|
-| ChatGPT | Backend structure and planning | Followed the project requirements and set up the backend folders and files. |
-| ChatGPT | Express API development | Implemented the generated routes and tested API responses using PowerShell. |
-| ChatGPT | PostgreSQL database design and SQL generation | Created the database, executed SQL statements and inspected stored information using pgAdmin. |
-| ChatGPT | Authentication and middleware | Tested login, protected routes and access permissions using different accounts. |
-| ChatGPT | Report management and verification | Tested report creation, editing, confirmation, verification and removal. |
-| ChatGPT | Debugging | Shared actual error messages, applied suggested corrections and repeated tests. |
-| ChatGPT | Cloud deployment | Configured Render, connected the database and tested the deployed API. |
-| ChatGPT | Database installation file | Exported the database structure using pgAdmin and updated the installation file with AI assistance. |
-| ChatGPT | Documentation | Assisted with drafting and organising the README files. |
+| Page Development | Assisted with React code and component structure. | Implemented the Home, About, Login, Registration, Outages, Profile and Safety Centre pages, integrating the supplied code into the application. |
+| User Interface | Provided suggestions and CSS guidance. | Selected and refined the page layouts, cards, navigation, typography and colour scheme. |
+| Authentication | Assisted with authentication logic and protected routes. | Integrated the sign-in and registration pages and tested authentication using different accounts. |
+| Backend Development | Assisted with Express routes and API logic. | Configured the backend, integrated the APIs and tested their functionality. |
+| Database | Provided SQL guidance and helped debug queries. | Created and configured the PostgreSQL database, managed demonstration accounts and verified database records. |
+| Testing and Debugging | Suggested solutions to errors encountered during development. | Identified issues through manual testing, applied corrections and verified the results. |
+| Deployment | Provided deployment instructions and troubleshooting guidance. | Configured GitHub repositories, GitHub Pages, Render and the hosted PostgreSQL database. |
+| Documentation | Assisted with organising and drafting documentation. | Reviewed the documentation to ensure it reflected the project and its implemented features. |
 
 ### Personal Reflection
 
-One challenge I encountered was making sure that a verified report did not remain verified after its information had been changed. I tested this by verifying a report, editing it and checking its new status. This helped me understand why verification should be linked to the current information rather than simply to the existence of a report.
+One design decision I made was to change the original green colour
+scheme to a blue-grey palette to give GridWatch-GH a more distinct
+identity. I also encountered difficulties connecting the deployed
+frontend to the backend, but through testing and troubleshooting,
+I gained a better understanding of how the different parts of a
+full-stack application communicate. This project helped me develop
+practical experience in building, testing and deploying a complete
+web application.
 
 ## Current Limitations
 
